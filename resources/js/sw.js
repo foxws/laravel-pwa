@@ -3,6 +3,7 @@
 const CACHE_PREFIX = "sw-";
 const CACHE_KEY = "CACHE_KEY_PLACEHOLDER";
 const IGNORED_PATHS = [IGNORED_PATHS_PLACEHOLDER];
+const MAX_ENTRIES = MAX_ENTRIES_PLACEHOLDER;
 const OFFLINE_URL = "/offline.html";
 
 /**
@@ -70,6 +71,24 @@ function isCacheable(response) {
     return response.headers.get("vary") !== "*";
 }
 
+/**
+ * Remove the oldest assets once the cache holds more than MAX_ENTRIES. Keys are
+ * returned in the order they were added. The offline page always stays.
+ */
+async function trimCache(cache) {
+    if (MAX_ENTRIES < 1) return;
+
+    const assets = (await cache.keys()).filter(
+        (request) => new URL(request.url).pathname !== OFFLINE_URL,
+    );
+
+    await Promise.all(
+        assets
+            .slice(0, Math.max(0, assets.length - MAX_ENTRIES))
+            .map((request) => cache.delete(request)),
+    );
+}
+
 function offlineResponse() {
     return caches
         .match(OFFLINE_URL)
@@ -125,7 +144,9 @@ self.addEventListener("fetch", (event) => {
                         event.waitUntil(
                             caches
                                 .open(CACHE_KEY)
-                                .then((cache) => cache.put(request, clone))
+                                .then((cache) =>
+                                    cache.put(request, clone).then(() => trimCache(cache)),
+                                )
                                 .catch(() => {}),
                         );
                     }

@@ -15,6 +15,7 @@ return [
     'manifest_path' => env('PWA_MANIFEST_PATH', 'manifest.json'),
     'sw_path'       => env('PWA_SW_PATH', 'sw.js'),
     'ignore_paths'  => ['/api/', '/livewire/', '/_inertia/'],
+    'max_cache_entries' => (int) env('PWA_MAX_CACHE_ENTRIES', 500),
     'manifest' => [
         'id'             => env('PWA_ID', '/'),
         'name'           => env('APP_NAME', 'Laravel'),
@@ -54,3 +55,7 @@ Any manifest key set to `null` is left out of the generated
 `manifest.json`. You can add more keys too, such as `shortcuts`,
 `screenshots`, or `categories` — the package includes whatever you put
 in the `manifest` array.
+
+The service worker keeps at most `max_cache_entries` assets in its cache and
+removes the oldest first. Set it to `0` for no limit. Run `pwa:generate` after
+changing it.

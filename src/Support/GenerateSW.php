@@ -21,10 +21,10 @@ class GenerateSW
             ? Pwa::basePath('resources/js/sw.js')
             : Pwa::basePath('resources/js/sw-unregister.js');
 
-        // Replace both placeholders in a single pass (no-op for the unregister script)
+        // Replace the placeholders in a single pass (no-op for the unregister script)
         $swContents = str_replace(
-            ['CACHE_KEY_PLACEHOLDER', 'IGNORED_PATHS_PLACEHOLDER'],
-            [CacheKey::generate(), Pwa::ignorePaths()],
+            ['CACHE_KEY_PLACEHOLDER', 'MAX_ENTRIES_PLACEHOLDER', 'IGNORED_PATHS_PLACEHOLDER'],
+            [CacheKey::generate(), (string) max(0, Config::integer('pwa.max_cache_entries', 500)), Pwa::ignorePaths()],
             File::get($swSource),
         );
 
