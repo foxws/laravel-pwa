@@ -281,3 +281,15 @@ it('reads the ignored paths from a comma-separated string', function () {
 
     expect(Pwa::ignorePaths())->toBe('"/api/", "/admin/"');
 });
+
+it('injects the cache limit into sw.js', function (int $configured, int $expected) {
+    config()->set('pwa.max_cache_entries', $configured);
+
+    Artisan::call('pwa:generate');
+
+    expect(File::get(public_path('sw.js')))->toContain("const MAX_ENTRIES = {$expected};");
+})->with([
+    'a limit' => [50, 50],
+    'no limit' => [0, 0],
+    'negative' => [-1, 0],
+]);
