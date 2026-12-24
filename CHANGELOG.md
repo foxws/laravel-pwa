@@ -2,6 +2,22 @@
 
 All notable changes to `laravel-pwa` will be documented in this file.
 
+## 3.1.0 - 2026-12-24
+
+- The service worker now keeps at most 500 files in its cache and removes the oldest first. Change the limit with `pwa.max_cache_entries` or `PWA_MAX_CACHE_ENTRIES`; `0` turns it off.
+
+**Upgrading:** run `php artisan pwa:generate` to get the new service worker.
+
+### What's Changed
+
+* Harden the workflows and merge dependency updates by hand by @francoism90 in https://github.com/foxws/laravel-pwa/pull/26
+* Limit the size of the service worker cache by @francoism90 in https://github.com/foxws/laravel-pwa/pull/30
+* build(deps): bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/29
+* build(deps): bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/28
+* build(deps): bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/27
+
+**Full Changelog**: https://github.com/foxws/laravel-pwa/compare/3.0.0...3.1.0
+
 ## 3.0.0 - 2026-11-19
 
 This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 are no longer supported, and PHP 8.6 is now tested in CI. Stay on the previous major version if you still run PHP 8.4 or Laravel 12.
@@ -49,7 +65,7 @@ This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 ar
 
 ### What's Changed
 
-* build(deps): bump react from 19.2.8 to 19.3.0 in /website by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/18
+* build(deps): bump react from 19.2.8 to 19.3.0 in /website by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/18
 * docs: switch front matter to laravel-docs format, simplify prose by @francoism90 in https://github.com/foxws/laravel-pwa/pull/19
 
 **Full Changelog**: https://github.com/foxws/laravel-pwa/compare/2.5.1...2.5.2
@@ -59,11 +75,11 @@ This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 ar
 ### What's Changed
 
 * Add Docusaurus documentation site by @francoism90 in https://github.com/foxws/laravel-pwa/pull/11
-* build(deps): bump actions/checkout from 4 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/16
-* build(deps): bump actions/upload-pages-artifact from 3 to 5 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/15
-* build(deps): bump actions/setup-node from 4 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/14
-* build(deps): bump pnpm/action-setup from 4 to 6 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/13
-* build(deps): bump actions/deploy-pages from 4 to 5 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/12
+* build(deps): bump actions/checkout from 4 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/16
+* build(deps): bump actions/upload-pages-artifact from 3 to 5 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/15
+* build(deps): bump actions/setup-node from 4 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/14
+* build(deps): bump pnpm/action-setup from 4 to 6 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/13
+* build(deps): bump actions/deploy-pages from 4 to 5 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/12
 * Fix/livewire navigate sw bypass by @francoism90 in https://github.com/foxws/laravel-pwa/pull/17
 
 **Full Changelog**: https://github.com/foxws/laravel-pwa/compare/2.5.0...2.5.1
@@ -88,9 +104,9 @@ This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 ar
 
 ### What's Changed
 
-* build(deps): bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/7
+* build(deps): bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/7
 * Add update interval by @francoism90 in https://github.com/foxws/laravel-pwa/pull/9
-* build(deps): bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/8
+* build(deps): bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/8
 
 **Full Changelog**: https://github.com/foxws/laravel-pwa/compare/2.1.0...2.2.0
 
@@ -99,7 +115,7 @@ This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 ar
 ### What's Changed
 
 * feat: add enabled option to disable PWA and unregister service worker by @francoism90 in https://github.com/foxws/laravel-pwa/pull/6
-* build(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/5
+* build(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/5
 
 **Full Changelog**: https://github.com/foxws/laravel-pwa/compare/2.0.0...2.1.0
 
@@ -111,11 +127,11 @@ This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 ar
 
 ### What's Changed
 
-* build(deps): bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/foxws/laravel-pwa/pull/4
+* build(deps): bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/foxws/laravel-pwa/pull/4
 
 ### New Contributors
 
-* @dependabot[bot] made their first contribution in https://github.com/foxws/laravel-pwa/pull/4
+* @dependabot\[bot\] made their first contribution in https://github.com/foxws/laravel-pwa/pull/4
 
 **Full Changelog**: https://github.com/foxws/laravel-pwa/compare/1.0.8...1.9.0
 
