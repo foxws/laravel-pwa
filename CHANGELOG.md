@@ -2,6 +2,18 @@
 
 All notable changes to `laravel-pwa` will be documented in this file.
 
+## 3.1.1 - 2026-12-28
+
+- Setting `PWA_UPDATE_INTERVAL` in `.env` no longer breaks pages that use `@pwaSw`. `null` in the config now turns the update checks off, as documented.
+
+**Upgrading:** run `composer update foxws/laravel-pwa`. A published `config/pwa.php` doesn't need changes.
+
+### What's Changed
+
+* Read PWA_UPDATE_INTERVAL from the env file as a number by @francoism90 in https://github.com/foxws/laravel-pwa/pull/31
+
+**Full Changelog**: https://github.com/foxws/laravel-pwa/compare/3.1.0...3.1.1
+
 ## 3.1.0 - 2026-12-24
 
 - The service worker now keeps at most 500 files in its cache and removes the oldest first. Change the limit with `pwa.max_cache_entries` or `PWA_MAX_CACHE_ENTRIES`; `0` turns it off.
