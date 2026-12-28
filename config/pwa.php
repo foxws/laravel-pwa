@@ -142,6 +142,6 @@ return [
     |
     */
 
-    'update_interval' => env('PWA_UPDATE_INTERVAL', 24),
+    'update_interval' => (int) env('PWA_UPDATE_INTERVAL', 24),
 
 ];

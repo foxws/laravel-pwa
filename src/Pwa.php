@@ -92,8 +92,14 @@ class Pwa
         return Config::boolean('app.debug', false);
     }
 
+    /**
+     * Hours between update checks, or 0 when they're off. Published configs can
+     * hold a numeric string from the PWA_UPDATE_INTERVAL env variable, or null.
+     */
     public static function updateInterval(): int
     {
-        return Config::integer('pwa.update_interval', 24);
+        $hours = Config::get('pwa.update_interval', 24);
+
+        return is_numeric($hours) ? (int) $hours : 0;
     }
 }
