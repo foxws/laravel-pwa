@@ -293,3 +293,20 @@ it('injects the cache limit into sw.js', function (int $configured, int $expecte
     'no limit' => [0, 0],
     'negative' => [-1, 0],
 ]);
+
+it('reads the update interval as whole hours', function (mixed $value, int $hours) {
+    config()->set('pwa.update_interval', $value);
+
+    expect(Pwa::updateInterval())->toBe($hours);
+})->with([
+    'integer' => [12, 12],
+    'string from the env file' => ['12', 12],
+    'zero from the env file' => ['0', 0],
+    'null' => [null, 0],
+]);
+
+it('renders the service worker script with an update interval from the env file', function () {
+    config()->set('pwa.update_interval', '12');
+
+    expect(Blade::render('@pwaSw'))->toContain('const updateIntervalMs = 43200000;');
+});
